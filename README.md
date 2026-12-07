@@ -1,8 +1,8 @@
 # Lostgamer Guessr Extra Options
 
-A Chrome extension that adds extra difficulty modifiers to Lostgamer Guessr.
+A Chrome extension that adds extra difficulty modifiers to Lostgamer Guessr for every game.
 
-<img width="493" height="418" alt="image" src="https://github.com/user-attachments/assets/c6c09ee9-95c6-46aa-b527-3b973ebfddc3" />
+<img width="1004" height="650" alt="image" src="https://github.com/user-attachments/assets/3f259da4-4e08-417f-aeba-c06d732468a7" />
 
 ## Modifiers
 
