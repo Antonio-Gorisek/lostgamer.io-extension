@@ -6,7 +6,29 @@
   let roundStart = 0;
   let rafId = 0;
   let overlay = null;
-  const store = chrome.storage.local;
+  function alive() {
+    try {
+      return !!(chrome.runtime && chrome.runtime.id);
+    } catch (e) {
+      return false;
+    }
+  }
+  const store = {
+    get(keys, cb) {
+      if (!alive()) return;
+      try {
+        chrome.storage.local.get(keys, r => {
+          if (alive()) cb(r);
+        });
+      } catch (e) {}
+    },
+    set(obj) {
+      if (!alive()) return;
+      try {
+        chrome.storage.local.set(obj);
+      } catch (e) {}
+    }
+  };
   function loaded(s) {
     settings = Object.assign({}, LGX_DEFAULTS, s);
     syncPanels();
@@ -17,26 +39,36 @@
       loaded(local);
       return;
     }
-    const legacy = chrome.storage.sync;
+    let legacy = null;
+    try {
+      legacy = chrome.storage.sync;
+    } catch (e) {}
     if (!legacy) {
       loaded(local || {});
       return;
     }
-    legacy.get(LGX_DEFAULTS, old => {
-      const s = Object.assign({}, LGX_DEFAULTS, old || {}, local || {}, {
-        lgxSaved: true
+    try {
+      legacy.get(LGX_DEFAULTS, old => {
+        if (!alive()) return;
+        const s = Object.assign({}, LGX_DEFAULTS, old || {}, local || {}, {
+          lgxSaved: true
+        });
+        store.set(s);
+        loaded(s);
       });
-      store.set(s);
-      loaded(s);
+    } catch (e) {
+      loaded(local || {});
+    }
+  });
+  try {
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (area !== "local" || !alive()) return;
+      for (const k in changes) settings[k] = changes[k].newValue;
+      if (party.role === "host") schedulePublish();
+      syncPanels();
+      applyStatic();
     });
-  });
-  chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== "local") return;
-    for (const k in changes) settings[k] = changes[k].newValue;
-    if (party.role === "host") schedulePublish();
-    syncPanels();
-    applyStatic();
-  });
+  } catch (e) {}
   function save(key, value) {
     if (party.role === "guest") return;
     settings[key] = value;
@@ -460,7 +492,7 @@
     btn.type = "button";
     btn.className = "lgx-mod-btn" + (floating ? " lgx-floating" : "");
     btn.setAttribute("data-lgx", "button");
-    btn.innerHTML = '<span class="lgx-ico">✦</span><span class="lgx-label">Modifiers</span><span class="lgx-badge"></span><span class="lgx-caret">▾</span>';
+    btn.innerHTML = '<span class="lgx-ico">✦</span><span class="lgx-label">Modifiers</span><span class="lgx-badge"></span><span class="lgx-caret"><img alt="" width="14" height="14" src="/home/chevron.svg"></span>';
     btn.addEventListener("click", e => {
       e.preventDefault();
       e.stopPropagation();
@@ -471,12 +503,14 @@
   function openPop(btn) {
     if (!pop || !pop.isConnected) pop = buildPop();
     popAnchor = btn;
+    document.querySelectorAll('[data-lgx="button"]').forEach(b => b.classList.toggle("lgx-open", b === btn));
     pop.hidden = false;
     syncPanels();
     placePop();
   }
   function closePop() {
     if (pop) pop.hidden = true;
+    document.querySelectorAll('[data-lgx="button"]').forEach(b => b.classList.remove("lgx-open"));
     hidePreview();
   }
   function placePop() {

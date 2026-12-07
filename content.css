@@ -1,43 +1,56 @@
 .lgx-mod-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
-  gap: 8px;
+  gap: 12px;
   height: 52px;
-  padding: 0 20px;
+  padding: 0 16px;
   box-sizing: border-box;
-  border: 1px solid rgba(200, 175, 255, 0.55);
+  border: 0;
   border-radius: 100px;
-  background: linear-gradient(135deg, #8b5cff 0%, #6a35f0 55%, #5223d6 100%);
-  color: #fff;
+  background-color: transparent;
+  background-image: linear-gradient(110deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.03) 42%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.03) 58%, rgba(255, 255, 255, 0) 70%), radial-gradient(50% 47% at 50% 100%, rgba(139, 92, 255, 0.28) 0%, rgba(139, 92, 255, 0) 100%), linear-gradient(rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.05) 100%);
+  background-size: 250% 100%, 100% 100%, 100% 100%;
+  background-position: 125% 0, 0 0, 0 0;
+  box-shadow: rgba(255, 255, 255, 0.05) 0 1px 0 0 inset, rgba(0, 0, 0, 0.1) 0 -3px 0 0 inset, 0 0 0 1px rgba(139, 92, 255, 0.45), 0 0 16px rgba(124, 77, 255, 0.3);
+  color: rgba(255, 255, 255, 0.9);
   font-family: inherit;
-  font-weight: 700;
+  font-weight: 620;
   font-size: 16px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   white-space: nowrap;
-  animation: lgx-glow 2.4s ease-in-out infinite;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-position 0.5s cubic-bezier(0.45, 0, 0.55, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s;
+}
+.lgx-mod-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 100px;
+  background: linear-gradient(to right bottom, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 50%);
+  pointer-events: none;
 }
 .lgx-mod-btn:hover {
-  background: linear-gradient(135deg, #9a70ff 0%, #7743f7 55%, #5c2ce0 100%);
-  animation: none;
-  box-shadow: 0 0 18px rgba(155, 112, 255, 0.85), 0 0 40px rgba(124, 77, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  color: #fff;
+  background-position: 50% 0, 0 0, 0 0;
+  transform: translateY(-2px);
+  transition-duration: 0.2s, 0.3s, 0.3s, 0.2s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: rgba(255, 255, 255, 0.05) 0 1px 0 0 inset, rgba(0, 0, 0, 0.1) 0 -3px 0 0 inset, 0 0 0 1px rgba(155, 112, 255, 0.7), 0 0 22px rgba(124, 77, 255, 0.5);
 }
-@keyframes lgx-glow {
-  0%, 100% { box-shadow: 0 0 12px rgba(139, 92, 255, 0.55), 0 0 26px rgba(124, 77, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
-  50% { box-shadow: 0 0 18px rgba(155, 112, 255, 0.85), 0 0 40px rgba(124, 77, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
-}
-.lgx-mod-btn .lgx-ico { opacity: 0.95; }
-.lgx-mod-btn .lgx-caret { opacity: 0.8; font-size: 12px; }
+.lgx-mod-btn:active { transform: translateY(0) scale(0.97); }
+.lgx-mod-btn .lgx-ico { color: #b9a5ff; text-shadow: 0 0 8px rgba(139, 92, 255, 0.8); }
+.lgx-mod-btn .lgx-caret { display: flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; transform: rotate(-90deg); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.lgx-mod-btn .lgx-caret img { display: block; width: 14px; height: 14px; }
+.lgx-mod-btn.lgx-open .lgx-caret { transform: rotate(90deg); }
 .lgx-mod-btn .lgx-badge {
   min-width: 20px;
   height: 20px;
   padding: 0 6px;
   box-sizing: border-box;
   border-radius: 10px;
-  background: #fff;
-  color: #5b2ee0;
-  text-shadow: none;
+  background: #7c4dff;
+  color: #fff;
   font-size: 12px;
   line-height: 20px;
   text-align: center;
@@ -48,6 +61,7 @@
   left: 16px;
   bottom: 16px;
   z-index: 2147483000;
+  background-color: #1b1530;
 }
 
 .lgx-pop {

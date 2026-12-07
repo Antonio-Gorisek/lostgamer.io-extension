@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Lostgamer Guessr - Extra Options",
-  "version": "2.5.0",
+  "version": "2.5.3",
   "description": "Adds extra difficulty options to Lostgamer Guessr: blurred image, black & white, tunnel vision, no compass, flash, mirrored, upside down, shuffled, pixelated, rotating and color shift.",
   "permissions": [
     "storage"
