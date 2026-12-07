@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 280px; margin: 0; padding: 14px; background: #120d24; color: #fff; font: 14px system-ui, sans-serif; }
+  h1 { font-size: 16px; margin: 0 0 10px; }
+  label.opt { display: flex; align-items: center; gap: 8px; padding: 7px 10px; margin-bottom: 6px; border-radius: 10px; background: rgba(255,255,255,.07); cursor: pointer; font-weight: 600; }
+  label.opt input { accent-color: #7c4dff; }
+  .sub { margin: 4px 0 10px 10px; font-size: 13px; opacity: .85; display: flex; align-items: center; gap: 6px; }
+  select, input[type=number] { background: #1f1740; color: #fff; border: 1px solid #3a2d6e; border-radius: 6px; padding: 2px 4px; }
+  .num { width: 70px; height: 32px; box-sizing: border-box; font-size: 16px; font-weight: 700; text-align: center; border-radius: 8px; -moz-appearance: textfield; }
+  .num::-webkit-outer-spin-button, .num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  p.note { font-size: 12px; opacity: .6; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+  <h1>Lostgamer – extra options</h1>
+  <div id="opts"></div>
+  <div class="sub">Sharpen over:
+    <select id="blurSeconds">
+      <option value="10">10 s</option><option value="15">15 s</option><option value="30">30 s</option>
+      <option value="60">60 s</option><option value="0">never (whole round)</option>
+    </select>
+  </div>
+  <div class="sub">Blur strength:
+    <input id="blurPercent" class="num" type="number" min="1" max="100" step="1"> %
+  </div>
+  <div class="sub">Shuffled squares:
+    <input id="shuffleGrid" class="num" type="number" min="2" max="10" step="1"> per side
+  </div>
+  <div class="sub">Pixel size:
+    <input id="pixelSize" class="num" type="number" min="2" max="60" step="1"> px
+  </div>
+  <div class="sub">Spin speed:
+    <input id="rotateSpeed" class="num" type="number" min="1" max="180" step="1"> °/s
+  </div>
+  <div class="sub">Time in round 1:
+    <input id="shrinkStart" class="num" type="number" min="5" max="600" step="1"> s
+  </div>
+  <div class="sub">Flash shows for:
+    <input id="flashSeconds" class="num" type="number" min="0.01" max="60" step="0.01"> s
+  </div>
+  <p class="note">Changes apply instantly. In a party, the host's options are used for everyone who has this extension.</p>
+  <script src="options.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
